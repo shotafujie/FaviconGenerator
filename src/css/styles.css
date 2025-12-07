@@ -1,0 +1,255 @@
+/**
+ * Favicon Generator スタイルシート
+ */
+
+/* CSS変数定義 */
+:root {
+    --color-white: rgba(255, 255, 255, 1);
+    --color-cream-50: rgba(252, 252, 249, 1);
+    --color-cream-100: rgba(255, 255, 253, 1);
+    --color-gray-200: rgba(245, 245, 245, 1);
+    --color-gray-300: rgba(167, 169, 169, 1);
+    --color-slate-500: rgba(98, 108, 113, 1);
+    --color-slate-900: rgba(19, 52, 59, 1);
+    --color-teal-500: rgba(33, 128, 141, 1);
+    --color-teal-600: rgba(29, 116, 128, 1);
+    --color-error: rgba(192, 21, 47, 1);
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --radius-base: 8px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    --duration-normal: 250ms;
+    --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* リセット */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--color-cream-50);
+    color: var(--color-slate-900);
+}
+
+/* レイアウト */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-24);
+}
+
+/* ヘッダー */
+.header {
+    text-align: center;
+    margin-bottom: var(--space-24);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--color-slate-900);
+}
+
+.header p {
+    margin: var(--space-8) 0 0 0;
+    color: var(--color-slate-500);
+    font-size: 14px;
+}
+
+/* アップロードエリア */
+.upload-area {
+    border: 2px dashed var(--color-teal-500);
+    border-radius: var(--radius-base);
+    padding: var(--space-24);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+    background: var(--color-cream-100);
+    margin-bottom: var(--space-24);
+}
+
+.upload-area:hover {
+    background: var(--color-gray-200);
+    border-color: var(--color-teal-600);
+}
+
+.upload-area.drag-over {
+    background: var(--color-gray-200);
+    border-color: var(--color-teal-600);
+    box-shadow: 0 0 0 3px rgba(33, 128, 141, 0.1);
+}
+
+.upload-area input {
+    display: none;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-12);
+    pointer-events: none;
+}
+
+.upload-icon {
+    font-size: 48px;
+}
+
+.upload-text-main {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-slate-900);
+}
+
+.upload-text-sub {
+    font-size: 13px;
+    color: var(--color-slate-500);
+}
+
+/* エラー表示 */
+.error {
+    background: rgba(192, 21, 47, 0.08);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-base);
+    padding: var(--space-12);
+    color: var(--color-error);
+    font-size: 13px;
+    margin-bottom: var(--space-16);
+}
+
+/* プレビューグリッド */
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-24);
+}
+
+.preview-item {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.preview-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.preview-canvas {
+    width: 100%;
+    max-width: 120px;
+    height: 120px;
+    margin: 0 auto var(--space-12);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 4px;
+    background: var(--color-gray-200);
+}
+
+.preview-size {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-slate-900);
+}
+
+.preview-label {
+    font-size: 11px;
+    color: var(--color-slate-500);
+    margin-top: var(--space-8);
+}
+
+/* ボタン */
+.button-group {
+    display: flex;
+    gap: var(--space-12);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: var(--space-12) var(--space-20);
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.btn-primary {
+    background: var(--color-teal-500);
+    color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-teal-600);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: var(--color-gray-200);
+    color: var(--color-slate-900);
+    border: 1px solid var(--color-gray-300);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--color-gray-300);
+}
+
+/* ローディングスピナー */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--color-white);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-right: var(--space-8);
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ユーティリティ */
+.hidden {
+    display: none;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 600px) {
+    .container {
+        padding: var(--space-16);
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    button {
+        padding: var(--space-12) var(--space-16);
+        font-size: 13px;
+    }
+}
